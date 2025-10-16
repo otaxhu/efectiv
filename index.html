@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Efectiv – Calcula la tasa efectiva de un producto</title>
+  </head>
+  <body>
+    <h1>Pana, no malgastes tu dinero</h1>
+    <h2>Motivos y explicación</h2>
+    <p>
+      <b>LEER ATENTAMENTE:</b> Todo empezó cuando, tras hacer una compra de unos
+      accesorios para mi PC que costaban 38 USD a BCV, pero que el vendedor
+      dejaba el precio en 25 USD si se pagaba en divisas, descubrí que este
+      cobraba aprox. 1 USD más si pagaba en Bs. a BCV, es decir, que me salía 1
+      USD más caro que pagar directamente en divisas, incluso salía más barato
+      comprar TetherUS (USDT) en Binance P2P y pagar con ellos. Soy muy malo
+      haciendo cuentas mentales muy complejas, así que decidí abstraer toda esta
+      lógica en una aplicación web fácil de navegar. Esta herramienta busca
+      ayudar a los consumidores venezolanos que enfrentan dicha situación a la
+      hora de comprar productos y se les ofrezca <b>2 precios</b>. Para empezar
+      a usarla, simplemente debes poner el precio que el vendedor publicita como
+      "a BCV", ya sea dólares o bolívares, en la casilla <i>Monto a BCV</i>, y
+      en la casilla <i>Monto en divisas</i>, colocar el precio que el vendedor
+      publicita como "descuento en divisas" o similares, este siempre debe ser
+      en USD.
+    </p>
+    <p>
+      Esta herramienta se basa en la simple formula matematica para calcular la
+      tasa efectiva de un producto, denominada de la siguiente forma:
+    </p>
+    <math>
+      <mi>Tasa efectiva del producto</mi>
+      <mo>=</mo>
+      <mfrac
+        ><mover><mi>Monto del producto a BCV en Bs.</mi></mover
+        ><mi>Monto del producto en USD (descuento publicitado)</mi></mfrac
+      >
+    </math>
+    <p>
+      Con esta tasa efectiva, con unidades
+      <math
+        ><mfrac
+          ><mover><mi>Bs.</mi></mover
+          ><mi>USD</mi></mfrac
+        ></math
+      >, haremos una comparación con el promedio de la tasa
+      <math
+        ><mfrac
+          ><mover><mi>Bs.</mi></mover
+          ><mi>USDT</mi></mfrac
+        ></math
+      >
+      en Binance P2P, si la <i>Tasa efectiva del producto</i> resulta menor que
+      la <i>Tasa Binance P2P</i> (<math
+        ><mi>Tasa efectiva del producto</mi><mo>&lt;</mo
+        ><mi>Tasa Binance P2P</mi></math
+      >) entonces se recomendará que vendas tus USD y pagues con bolívares, ya
+      que te quedarán más bolívares por dólar, si la
+      <i>Tasa efectiva del producto</i> es igual a la
+      <i>Tasa Binance P2P</i> (<math
+        ><mi>Tasa efectiva del producto</mi><mo>=</mo
+        ><mi>Tasa Binance P2P</mi></math
+      >), entonces será indiferente de que forma pagues, finalmente si la
+      <i>Tasa efectiva del producto</i> es mayor que la
+      <i>Tasa Binance P2P</i> (<math
+        ><mi>Tasa efectiva del producto</mi><mo>&gt;</mo
+        ><mi>Tasa Binance P2P</mi></math
+      >), entonces se recomendará simplemente que pagues los USD, o los compres
+      por Binance P2P, ya que te quedarán mas dólares por bolívar.
+    </p>
+    <form>
+      <h2>Calculadora</h2>
+      <div>
+        <h3>Tasa BCV</h3>
+        <label for="bcv-rate">Bs. por cada USD</label>
+        <input type="text" name="bcv-rate" id="bcv-rate" />
+      </div>
+      <div>
+        <h3>Tasa Binance P2P</h3>
+        <label for="binance-rate">Bs. por cada USDT</label>
+        <input type="text" name="binance-rate" id="binance-rate" />
+      </div>
+      <div>
+        <h3>Monto a BCV</h3>
+        <p>
+          Indique el tipo de moneda y monto del producto que el vendedor
+          publicita como "a BCV".
+        </p>
+        <p>
+          P. ej. Si le dieron el precio en USD, seleccione <i>USD</i> y
+          automáticamente se hará la conversión. Lo mismo aplica si le dieron el
+          precio en Bs.
+        </p>
+        <input
+          type="radio"
+          name="currency-choice-group"
+          value="usd"
+          id="currency-choice-usd"
+          checked
+        />
+        <label for="currency-choice-usd">USD</label>
+        <input
+          type="radio"
+          name="currency-choice-group"
+          value="bs"
+          id="currency-choice-bs"
+        />
+        <label for="currency-choice-bs">Bs.</label>
+        <div id="container-amount-usd">
+          <label for="amount-usd">Monto en USD</label>
+          <input
+            type="text"
+            id="amount-usd"
+            pattern="^\d*(\.\d{0,2})?$"
+            placeholder="150 USD"
+            name="amount-usd"
+          />
+        </div>
+        <div id="container-amount-bs" hidden>
+          <label for="amount-bs">Monto en Bs.</label>
+          <input
+            type="text"
+            id="amount-bs"
+            pattern="^\d*(\.\d{0,2})?$"
+            placeholder="9000 Bs."
+            name="amount-bs"
+          />
+        </div>
+      </div>
+      <div>
+        <h3>Monto en divisas</h3>
+        <p>
+          Indique el monto en USD que es publicitado como "descuento en divisas"
+          o similares.
+        </p>
+        <label for="direct-amount-usd">Monto en USD</label>
+        <input
+          type="text"
+          id="direct-amount-usd"
+          name="direct-amount-usd"
+          placeholder="150 USD"
+        />
+      </div>
+      <br />
+      <button type="submit">Calcular</button>
+    </form>
+    <div hidden id="result">
+      <h3>Resultado</h3>
+    </div>
+    <script src="main.js"></script>
+  </body>
+</html>
